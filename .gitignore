@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.playwright-cli/
+build/
+.venv/
+*.log
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/UserSettings/

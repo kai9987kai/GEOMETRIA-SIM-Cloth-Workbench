@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "settings": {
+    "scene": "panel",
+    "rows": 12,
+    "cols": 15,
+    "stiffness": 2600,
+    "seed": 23
+  }
+}

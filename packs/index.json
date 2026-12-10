@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "packs": {
+    "panel": {
+      "sha256": "056c1045be535877db1b388093478522095c0f86d0754bff639dbb31ed44a97c",
+      "bytes": 132
+    },
+    "flag": {
+      "sha256": "53158ea823c14f3c91bfbc78a14c3b481f097744e4291a89aaa0d6c889953c40",
+      "bytes": 131
+    },
+    "cape": {
+      "sha256": "1dcc11ca4ce5e563746691b750895969e6b076d85eb6b8ab05a822425ecd5441",
+      "bytes": 131
+    }
+  }
+}

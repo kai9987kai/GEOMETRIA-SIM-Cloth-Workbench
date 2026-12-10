@@ -1,0 +1,63 @@
+{
+  "note": "Initial NumPy BLAS dot product check. Replaced by C99-order float32 operations before the final rerun.",
+  "protocol_sha256": "f67e9eb064527d2ba09514d64542c758d94f4dfb7e4d3187c22955cabbc42ef0",
+  "fixture_parity": {
+    "learned": {
+      "max_scale": 4.76837158203125e-07,
+      "max_delta_m": 9.861288835062961e-09
+    },
+    "specialized": {
+      "max_scale": 4.76837158203125e-07,
+      "max_delta_m": 9.861288835062961e-09
+    },
+    "int8": {
+      "max_scale": 0.013766288757324219,
+      "max_delta_m": 0.0005125115555085092
+    },
+    "int4": {
+      "max_scale": 0.29444873332977295,
+      "max_delta_m": 0.011180560302941314
+    },
+    "webgpu": {
+      "max_scale": 4.76837158203125e-07,
+      "max_delta_m": 9.861288835062961e-09
+    }
+  },
+  "rollout_parity": {
+    "panel-easy": {
+      "frames": 72,
+      "equal_lengths": true,
+      "decision_rows_equal": true,
+      "max_abs_m": 3.855365138250022e-09,
+      "rms_m": 4.836263923342285e-10
+    },
+    "flag-easy": {
+      "frames": 72,
+      "equal_lengths": true,
+      "decision_rows_equal": true,
+      "max_abs_m": 1.5681848067328197e-07,
+      "rms_m": 1.5229215441307404e-08
+    },
+    "cape-hard": {
+      "frames": 72,
+      "equal_lengths": true,
+      "decision_rows_equal": true,
+      "max_abs_m": 1.1383154883137792e-06,
+      "rms_m": 6.230755574256727e-08
+    },
+    "panel-hard": {
+      "frames": 72,
+      "equal_lengths": true,
+      "decision_rows_equal": true,
+      "max_abs_m": 7.139903757114041e-08,
+      "rms_m": 8.247830636106972e-09
+    },
+    "cape-ood": {
+      "frames": 72,
+      "equal_lengths": true,
+      "decision_rows_equal": true,
+      "max_abs_m": 0.22384486617880273,
+      "rms_m": 0.031108139854540574
+    }
+  }
+}

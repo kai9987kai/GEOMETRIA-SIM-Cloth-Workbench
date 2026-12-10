@@ -1,0 +1,71 @@
+{
+  "version": "forge-mlp-v1",
+  "parameters": 65,
+  "features": [
+    "normalized_mass",
+    "local_strain_x4",
+    "scaled_gradient_x25",
+    "clearance_x2_m",
+    "iteration_progress",
+    "mass_diagonal_fraction"
+  ],
+  "hidden": 8,
+  "training": {
+    "seed": 74291,
+    "epochs": 16,
+    "examples": 45,
+    "unroll": 4,
+    "loss": "energy_only",
+    "mean_loss_by_epoch": [
+      0.6095873157183329,
+      0.6079570766952302,
+      0.6087184180816014,
+      0.6087408976422416,
+      0.6080041209856669,
+      0.6086747063530816,
+      0.6090374519427617,
+      0.6084974365101921,
+      0.6081275443236033,
+      0.6081870158513387,
+      0.6085813310411241,
+      0.6081035090817346,
+      0.608065222700437,
+      0.6080259495311313,
+      0.608052604066001,
+      0.6078983078400294
+    ],
+    "torch": "2.11.0+cpu",
+    "numpy": "2.4.3",
+    "protocol_sha256": "f67e9eb064527d2ba09514d64542c758d94f4dfb7e4d3187c22955cabbc42ef0"
+  },
+  "artifacts": {
+    "float": {
+      "bytes": 260,
+      "sha256": "11a73ee2eda7bb1cb3af5f318de4e97e8c4bfe4601823e0fd06d6c05d6ac688e",
+      "scales": null,
+      "scale_bytes": 0
+    },
+    "int8": {
+      "bytes": 81,
+      "sha256": "7381a48caf8f95694c82f2c5f850dd369e853894ed510526182de7822f2faef1",
+      "scales": [
+        0.010179813951253891,
+        0.0038688641507178545,
+        0.004818461835384369,
+        0.0009255058830603957
+      ],
+      "scale_bytes": 16
+    },
+    "int4": {
+      "bytes": 49,
+      "sha256": "f239bc9ee3f6ff378202526faec4b2bfb582a1ec14d2e00b14c460488d826702",
+      "scales": [
+        0.184690922498703,
+        0.07019224762916565,
+        0.08742066472768784,
+        0.016791321337223053
+      ],
+      "scale_bytes": 16
+    }
+  }
+}

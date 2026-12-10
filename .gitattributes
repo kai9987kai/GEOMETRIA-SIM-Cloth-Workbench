@@ -1,0 +1,4 @@
+# Preserve the bytes recorded by the experiment and pack manifests.
+* -text
+*.png binary
+models/step.* binary

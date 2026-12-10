@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "settings": {
+    "scene": "flag",
+    "rows": 12,
+    "cols": 18,
+    "stiffness": 2200,
+    "seed": 68
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "settings": {
+    "scene": "cape",
+    "rows": 13,
+    "cols": 18,
+    "stiffness": 3400,
+    "seed": 31
+  }
+}

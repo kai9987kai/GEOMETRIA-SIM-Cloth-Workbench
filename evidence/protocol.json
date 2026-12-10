@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "steps": 72,
+  "repetitions": 2,
+  "xpbd_iterations": 9,
+  "implicit_iterations": 20,
+  "reference_iterations": 115,
+  "residual_m": 0.00035,
+  "reference_residual_m": 0.000018,
+  "contact_m": 0.0001,
+  "float_scale_atol": 0.000003,
+  "float_rollout_atol_m": 0.00002,
+  "quantized_rollout_rms_m": {"int8": 0.003, "int4": 0.025},
+  "runtime_p95_gain_target": 0.20,
+  "cases": [
+    {"id": "panel-easy", "scene": "panel", "rows": 9, "cols": 11, "family": "alternating", "motion": "sweep", "stiffness": 2000, "speed": 0.7, "seed": 119},
+    {"id": "flag-easy", "scene": "flag", "rows": 9, "cols": 12, "family": "cross", "motion": "sweep", "stiffness": 2400, "speed": 1.1, "seed": 274},
+    {"id": "cape-hard", "scene": "cape", "rows": 11, "cols": 14, "family": "alternating", "motion": "pulse", "stiffness": 6500, "speed": 2.7, "seed": 421},
+    {"id": "panel-hard", "scene": "panel", "rows": 10, "cols": 13, "family": "cross", "motion": "pulse", "stiffness": 8500, "speed": 2.4, "seed": 891},
+    {"id": "cape-ood", "scene": "cape", "rows": 13, "cols": 16, "family": "cross", "motion": "pulse", "stiffness": 26000, "speed": 7.8, "seed": 1271}
+  ]
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>FORGE · Cloth simulation workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="identity"><div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div><strong>FORGE</strong><span>SONAPSE × SUPERMIX</span></div></div>
+    <div class="top-right">
+      <a id="benchmark" href="/benchmark.json" download hidden>Benchmark data ↗</a>
+      <span class="offline"><i></i> LOCAL WORKBENCH</span>
+    </div>
+  </header>
+  <main>
+    <div class="title-row">
+      <div><p class="eyebrow">GEOMETRIA / SIMULATION</p><h1>Cloth Workbench</h1></div>
+      <button class="primary" id="bake">↓ &nbsp; Bake Unity cache</button>
+    </div>
+    <div class="workspace">
+      <aside>
+        <section class="controls">
+          <h2>Scene</h2>
+          <div class="scene-picker" aria-label="Scene presets">
+            <button data-scene="panel">Panel</button><button data-scene="flag">Flag</button>
+            <button data-scene="cape" class="selected" aria-pressed="true">Cape</button>
+          </div>
+          <p id="scene-detail"></p>
+        </section>
+        <section class="controls">
+          <h2>Solvers</h2>
+          <label for="solver-a"><b class="key copper"></b> Primary</label>
+          <select id="solver-a"></select>
+          <label for="solver-b"><b class="key cyan"></b> Comparison</label>
+          <select id="solver-b"></select>
+        </section>
+        <section class="controls material">
+          <h2>Material &amp; motion</h2>
+          <label for="stiffness">Stiffness <output id="stiffness-value"></output></label>
+          <input id="stiffness" type="range" min="800" max="10000" step="100">
+          <label for="damping">Damping <output id="damping-value"></output></label>
+          <input id="damping" type="range" min="0" max=".12" step=".005">
+          <label for="speed">Motion speed <output id="speed-value"></output></label>
+          <input id="speed" type="range" min="0" max="3" step=".1">
+          <button class="apply" id="apply" disabled>Apply and reset</button>
+        </section>
+        <section class="controls display">
+          <h2>Display</h2>
+          <label><input id="mesh" type="checkbox" checked> Mesh edges</label>
+          <label><input id="strain" type="checkbox"> Strain heatmap</label>
+          <label><input id="contact" type="checkbox" checked> Contact markers</label>
+        </section>
+      </aside>
+      <div class="main-column">
+        <section class="studio">
+          <div class="studio-top">
+            <div><b id="scene-title">Cape</b><span id="mesh-count"></span></div>
+            <div class="camera-controls" aria-label="Camera controls">
+              <button id="orbit-left" aria-label="Orbit left">↶</button>
+              <button id="orbit-right" aria-label="Orbit right">↷</button>
+              <button id="camera-reset" aria-label="Reset camera">⌖</button>
+            </div>
+          </div>
+          <div class="views" id="views">
+            <article class="view" id="view-a">
+              <div class="view-label"><b class="key copper"></b><span id="label-a"></span></div>
+              <canvas id="canvas-a" aria-label="Primary interactive cloth view"></canvas>
+              <span class="axis" aria-hidden="true">↑ Y &nbsp; → X</span>
+              <span class="view-time" id="view-time-a"></span>
+            </article>
+            <article class="view" id="view-b">
+              <div class="view-label"><b class="key cyan"></b><span id="label-b"></span></div>
+              <canvas id="canvas-b" aria-label="Comparison interactive cloth view"></canvas>
+              <span class="axis" aria-hidden="true">↑ Y &nbsp; → X</span>
+              <span class="view-time" id="view-time-b"></span>
+            </article>
+          </div>
+          <div class="transport">
+            <div class="transport-actions">
+              <button id="play" class="play">▶ Play</button>
+              <button id="reset" aria-label="Reset simulation" title="Reset simulation">↺</button>
+              <button id="step" title="Advance one simulation step" aria-label="Single step">▸▏</button>
+            </div>
+            <label class="timeline" for="timeline"><span>Replay</span>
+              <input id="timeline" type="range" min="0" max="0" value="0">
+            </label>
+            <output id="timecode">0.000 s</output>
+          </div>
+        </section>
+        <div class="status-line">
+          <span id="status" role="status">Connecting to the CPU solver…</span>
+          <span class="drag-help">Drag fabric · Right-drag to orbit</span>
+        </div>
+        <section class="diagnostics">
+          <header><div><p class="eyebrow">FRAME INSPECTOR</p><h2>Solver diagnostics</h2></div>
+            <button id="report">Export run ↓</button></header>
+          <div class="tiles">
+            <div><span>Stretch max</span><strong id="metric-stretch">—</strong><small id="compare-stretch"></small></div>
+            <div><span>Contact breach</span><strong id="metric-penetration">—</strong><small id="compare-penetration"></small></div>
+            <div><span>Residual</span><strong id="metric-residual">—</strong><small id="compare-residual"></small></div>
+            <div><span>Trajectory Δ</span><strong id="metric-delta">—</strong><small>RMS between views</small></div>
+          </div>
+          <details><summary>Stage timings and solver state</summary><div class="stage-details" id="stage-details"></div></details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="bake-dialog">
+    <form method="dialog">
+      <header><h2>Bake Unity cache</h2><button aria-label="Close" value="cancel">×</button></header>
+      <p id="bake-summary"></p>
+      <label for="bake-view">Solver view</label><select id="bake-view"></select>
+      <footer><button value="cancel">Cancel</button><button id="download" class="primary" value="download">Download .forge.json</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
